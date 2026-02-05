@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Sayali ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  text-align: center;
+  color: white;
+  z-index: 5;
+}
+
+h1 { font-size: 3rem; }
+h2 { font-size: 2rem; animation: float 3s infinite; }
+
+@keyframes float {
+  50% { transform: translateY(-12px); }
+}
+
+.buttons {
+  margin-top: 25px;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+button {
+  padding: 15px 35px;
+  font-size: 20px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yes { background: #ff2d55; color: white; }
+#no  { background: white; color: #ff2d55; position: relative; }
+
+/* Hearts */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  animation: rise linear infinite;
+}
+@keyframes rise {
+  to { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Confetti */
+.confetti {
+  position: absolute;
+  width: 5px;
+  height: 10px;
+  animation: fall 2.5s linear forwards;
+}
+.ribbon { width: 4px; height: 14px; }
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* Big text */
+.big-text {
+  display: none;
+  font-size: 3rem;
+  font-weight: bold;
+  margin-top: 20px;
+  animation: pop 1s forwards;
+}
+@keyframes pop {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Chat */
+.chat {
+  display: none;
+  width: 320px;
+  margin: 25px auto 0;
+  text-align: left;
+}
+
+.bubble {
+  background: #dcf8c6;
+  color: black;
+  padding: 10px 14px;
+  border-radius: 15px;
+  margin-bottom: 10px;
+  width: fit-content;
+  animation: pop 0.3s;
+}
+.left { background: white; }
+
+.typing {
+  display: none;
+  font-size: 14px;
+  color: #eee;
+}
+.typing span {
+  animation: blink 1.2s infinite;
+}
+@keyframes blink {
+  50% { opacity: 0.3; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Hey Sayali 💖</h1>
+  <h2>Will you be my Valentine?</h2>
+
+  <div class="buttons">
+    <button id="yes">Yes 💕</button>
+    <button id="no">No 😢</button>
+  </div>
+
+  <div class="chat" id="chat">
+    <div class="bubble left">Hey… ❤️</div>
+    <div class="typing">typing<span>...</span></div>
+    <div class="bubble" style="display:none">I just wanted to tell you something</div>
+    <div class="typing">typing<span>...</span></div>
+    <div class="bubble left" style="display:none">What is it? 😊</div>
+    <div class="bubble" style="display:none">Sayali, you mean everything to me 💘</div>
+    <div class="bubble" style="display:none">Happy Valentine’s Day ❤️🌹</div>
+  </div>
+
+  <div class="big-text" id="bigText">SAYALI SAID YES ♥️</div>
+</div>
+
+<!-- 🎵 MUSIC -->
+<audio id="music" loop>
+  <source src="YOUR_SONG_LINK_HERE.mp3">
+</audio>
+
+<!-- ⌨️ TYPING SOUND -->
+<audio id="typingSound">
+  <source src="https://www.soundjay.com/button/sounds/button-16.mp3">
+</audio>
+
+<script>
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const chat = document.getElementById("chat");
+const bigText = document.getElementById("bigText");
+const music = document.getElementById("music");
+const typingSound = document.getElementById("typingSound");
+const bubbles = document.querySelectorAll(".bubble");
+const typings = document.querySelectorAll(".typing");
+
+let noCount = 0;
+const noMessages = [
+  "Nice try 😏",
+  "Are you sure about that? 🤨",
+  "Wrong button 😌",
+  "This option is decorative 😂",
+  "Sayali… c’mon ❤️"
+];
+
+noBtn.addEventListener("click", () => {
+  navigator.vibrate(120);
+  alert(noMessages[Math.min(noCount, noMessages.length - 1)]);
+});
+
+noBtn.addEventListener("mouseover", () => {
+  if (noCount < 10) {
+    noBtn.style.transform =
+      `translate(${Math.random()*300-150}px, ${Math.random()*300-150}px)
+       scale(${1 - noCount*0.08})`;
+    noCount++;
+  }
+});
+
+yesBtn.addEventListener("click", () => {
+  navigator.vibrate([200,100,200,100,300]);
+  document.querySelector(".buttons").style.display = "none";
+  chat.style.display = "block";
+  music.play();
+  confetti();
+  revealChat();
+});
+
+function revealChat() {
+  let i = 1;
+  let t = 0;
+  const interval = setInterval(() => {
+    if (t < typings.length) {
+      typings[t].style.display = "block";
+      typingSound.play();
+      setTimeout(() => typings[t].style.display = "none", 700);
+    }
+    if (i < bubbles.length) {
+      bubbles[i].style.display = "block";
+      i++;
+      t++;
+    } else {
+      clearInterval(interval);
+      setTimeout(() => bigText.style.display = "block", 1000);
+    }
+  }, 1000);
+}
+
+function confetti() {
+  for (let i = 0; i < 150; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    if (Math.random() > 0.5) c.classList.add("ribbon");
+    c.style.left = Math.random()*100 + "vw";
+    c.style.background =
+      ["#ff2d55","#ffd166","#06d6a0","#118ab2"][Math.floor(Math.random()*4)];
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=Math.random()*15+15+"px";
+  h.style.animationDuration=Math.random()*3+4+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+},350);
+</script>
+
+</body>
+</html>
